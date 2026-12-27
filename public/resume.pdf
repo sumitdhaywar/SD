@@ -1,0 +1,64 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >> endobj
+4 0 obj << /Length 700 >> stream
+BT
+/F2 24 Tf
+72 720 Td
+(Sumit Sunil Dhaywar) Tj
+0 -30 Td
+/F1 11 Tf
+(AI & Machine Learning Student) Tj
+0 -18 Td
+(Chhatrapati Sambhajinagar, Maharashtra, India) Tj
+0 -18 Td
+(Email: sumeetdhaywar@gmail.com  |  GitHub: github.com/sumitdhaywar) Tj
+0 -30 Td
+/F2 13 Tf
+(EDUCATION) Tj
+0 -16 Td
+/F1 10 Tf
+(Diploma in AI & Machine Learning - CSMSS College of Polytechnic \(Pursuing\)) Tj
+0 -28 Td
+/F2 13 Tf
+(SKILLS) Tj
+0 -16 Td
+/F1 10 Tf
+(Python, SQL, Data Cleaning, Data Analysis, Pandas, NumPy, MySQL, Git) Tj
+0 -28 Td
+/F2 13 Tf
+(PROJECTS) Tj
+0 -16 Td
+/F1 10 Tf
+(Networked Student Management System - Python, MySQL) Tj
+0 -14 Td
+(ProjectSafetyHub - Next.js, React, MongoDB) Tj
+0 -14 Td
+(Video Authenticity Detector - Python, AI) Tj
+0 -14 Td
+(DATAMIND AI \(In Progress\) - Pandas, NumPy) Tj
+0 -28 Td
+/F2 13 Tf
+(NOTE) Tj
+0 -16 Td
+/F1 10 Tf
+(Placeholder resume. Replace public/resume.pdf with your full resume.) Tj
+ET
+endstream
+endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+xref
+0 7
+0000000000 65535 f 
+0000000010 00000 n 
+0000000062 00000 n 
+0000000119 00000 n 
+0000000246 00000 n 
+0000000998 00000 n 
+0000001063 00000 n 
+trailer << /Root 1 0 R /Size 7 >>
+startxref
+1133
+%%EOF
