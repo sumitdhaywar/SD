@@ -1,107 +1,118 @@
-﻿import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
-import { profile } from '../data/content';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
+import { HERO_CONTENT, PROFILE, SITE_META, SOCIAL_LINKS } from '../data/content';
+import { EDITORIAL_EASE } from './Reveal';
 
-const ease = [0.16, 1, 0.3, 1] as const;
+const socialIconMap = {
+  github: Github,
+  linkedin: Linkedin,
+  email: Mail,
+};
 
 export function Hero() {
-  const reduce = useReducedMotion();
+  const prefersReducedMotion = useReducedMotion();
 
-  const reveal = (delay: number) => ({
-    initial: reduce ? { opacity: 1 } : { opacity: 0, y: 24 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.8, ease, delay },
-  });
-
-  const socials = [
-    { label: 'GitHub', href: profile.github, icon: Github, show: !!profile.github },
-    { label: 'LinkedIn', href: profile.linkedin, icon: Linkedin, show: !!profile.linkedin },
-    { label: 'Email', href: profile.email ? `mailto:${profile.email}` : '#contact', icon: Mail, show: true },
-  ].filter((s) => s.show);
-
-  const handleNav = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const href = e.currentTarget.getAttribute('href');
-    if (href?.startsWith('#')) {
-      e.preventDefault();
-      const el = document.getElementById(href.slice(1));
-      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      history.pushState(null, '', href);
-    }
-  };
+  const fadeUp = (delay: number) =>
+    prefersReducedMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 24 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.8, delay, ease: EDITORIAL_EASE },
+        };
 
   return (
-    <section id="top" className="relative min-h-[100svh] flex items-end overflow-hidden pt-28 pb-10 sm:pb-14">
-      {/* Subtle background */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute top-0 right-0 h-[55vh] w-[45vw] max-w-[720px] bg-[var(--bg-muted)] opacity-60" />
-        <div className="absolute top-[18%] right-[8%] h-[320px] w-[320px] rounded-full border border-[var(--line)] opacity-70" />
+    <section
+      id="home"
+      aria-labelledby="hero-heading"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-24"
+    >
+      {/* Subtle blurred architectural rectangles behind the hero */}
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div className="absolute -left-24 top-28 h-80 w-72 bg-bg-muted opacity-55 blur-3xl" />
+        <div className="absolute right-[8%] top-20 h-[26rem] w-[22rem] bg-bg-muted opacity-50 blur-3xl" />
+        <div className="absolute bottom-16 left-[38%] h-56 w-96 bg-bg-muted opacity-35 blur-3xl" />
       </div>
 
-      <div className="section-wrap relative w-full">
-        <div className="grid gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:items-end">
-          <div className="max-w-[820px]">
-            <motion.p className="eyebrow" {...reveal(0.12)}>
-              <span className="text-[var(--fg-subtle)] mr-1">Based in</span>
-              <span className="text-[var(--fg-muted)] normal-case tracking-normal font-sans text-[13px] font-normal ml-1">{profile.location}</span>
+      <div className="container-editorial flex flex-1 items-center py-12 md:py-16">
+        <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+          {/* Left editorial intro column */}
+          <div className="lg:col-span-7">
+            <motion.div
+              {...fadeUp(0.05)}
+              className="mb-8 flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.2em] text-fg-subtle"
+            >
+              <span>{HERO_CONTENT.eyebrowPrefix}</span>
+              <span className="h-px w-6 bg-line-strong" aria-hidden="true" />
+              <span className="text-fg-muted">{PROFILE.location}</span>
+            </motion.div>
+
+            <motion.p
+              {...fadeUp(0.12)}
+              className="mb-3 font-sans text-sm font-medium tracking-[0.04em] text-fg-muted sm:text-base"
+            >
+              {HERO_CONTENT.greeting}
             </motion.p>
 
-            <div className="mt-8 sm:mt-10">
-              <motion.p
-                className="font-sans text-[14px] sm:text-[15px] font-medium text-[var(--fg-muted)] mb-4 tracking-[0.01em]"
-                {...reveal(0.22)}
-              >
-                Hello, I&apos;m
-              </motion.p>
-              <motion.h1
-                className="font-display text-[clamp(2.8rem,7.5vw,6.2rem)] font-extrabold leading-[0.96] tracking-[-0.04em] text-[var(--fg)]"
-                {...reveal(0.3)}
-              >
-                {profile.firstName}
-                <br />
-                <span className="text-[var(--accent)]">{profile.lastName}.</span>
-              </motion.h1>
-            </div>
+            <motion.h1
+              id="hero-heading"
+              {...fadeUp(0.18)}
+              className="font-display text-[clamp(3.35rem,9vw,6.8rem)] font-extrabold leading-[0.94] tracking-[-0.04em] text-fg"
+            >
+              <span className="block">{PROFILE.firstName}</span>
+              <span className="block text-accent">
+                {PROFILE.lastName}
+                <span className="text-accent">.</span>
+              </span>
+            </motion.h1>
 
-            <motion.div className="mt-8 sm:mt-10 max-w-[560px]" {...reveal(0.44)}>
-              <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-[var(--fg-muted)] mb-4">
-                {profile.title}
-              </p>
-              <p className="text-[16px] sm:text-[17px] leading-[1.85] text-[var(--fg-muted)]">
-                I&apos;m a diploma student in AI &amp; Machine Learning at CSMSS College of Polytechnic,
-                building practical skills in Python, data analysis, and problem-solving through real projects.
-              </p>
+            <motion.p
+              {...fadeUp(0.28)}
+              className="mt-7 text-[11px] font-medium uppercase tracking-[0.24em] text-accent"
+            >
+              {PROFILE.role}
+            </motion.p>
+
+            <motion.p
+              {...fadeUp(0.34)}
+              className="mt-4 max-w-xl text-base leading-[1.7] text-fg-muted sm:text-[17px]"
+            >
+              {HERO_CONTENT.intro}
+            </motion.p>
+
+            <motion.div {...fadeUp(0.42)} className="mt-9 flex flex-wrap items-center gap-3.5">
+              <a href="#projects" className="btn-primary">
+                {HERO_CONTENT.primaryCta}
+                <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a href="#contact" className="btn-outline">
+                {HERO_CONTENT.secondaryCta}
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
             </motion.div>
 
-            <motion.div className="mt-10 flex flex-wrap items-center gap-4" {...reveal(0.56)}>
-              <a href="#projects" onClick={handleNav} className="btn-primary">
-                <span>View my work</span>
-                <ArrowDown size={15} />
-              </a>
-              <a href="#contact" onClick={handleNav} className="btn-outline">
-                <span>Get in touch</span>
-                <ArrowUpRight size={15} />
-              </a>
-            </motion.div>
-
-            <motion.div className="mt-10 flex items-center gap-5" {...reveal(0.66)}>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--fg-subtle)]">Find me</span>
-              <span className="h-px w-8 bg-[var(--line-strong)]" />
-              <div className="flex items-center gap-3">
-                {socials.map((s) => {
-                  const Icon = s.icon;
-                  const external = s.href.startsWith('http');
+            <motion.div
+              {...fadeUp(0.5)}
+              className="mt-10 flex flex-wrap items-center gap-5 border-t border-line pt-6"
+            >
+              <span className="micro-label">{HERO_CONTENT.findMeLabel}</span>
+              <div className="flex items-center gap-2.5">
+                {SOCIAL_LINKS.map((link) => {
+                  const Icon = socialIconMap[link.id];
                   return (
                     <a
-                      key={s.label}
-                      href={s.href}
-                      onClick={s.href.startsWith('#') ? handleNav : undefined}
-                      target={external ? '_blank' : undefined}
-                      rel={external ? 'noopener noreferrer' : undefined}
-                      className="inline-flex h-10 w-10 items-center justify-center border border-[var(--line)] text-[var(--fg-muted)] transition-all duration-300 hover:border-[var(--accent)] hover:text-[var(--accent)] hover:-translate-y-0.5"
-                      aria-label={s.label}
-                      title={s.label}
+                      key={link.id}
+                      href={link.href}
+                      target={link.external ? '_blank' : undefined}
+                      rel={link.external ? 'noopener noreferrer' : undefined}
+                      aria-label={
+                        link.external
+                          ? `${link.label} (${link.handle}, opens in new tab)`
+                          : `Email ${PROFILE.email}`
+                      }
+                      className="icon-square"
                     >
-                      <Icon size={17} />
+                      <Icon className="h-4 w-4" aria-hidden="true" />
                     </a>
                   );
                 })}
@@ -109,71 +120,90 @@ export function Hero() {
             </motion.div>
           </div>
 
-          {/* Identity panel */}
+          {/* Right bordered 4/5 identity panel */}
           <motion.div
-            className="relative lg:justify-self-end w-full max-w-[460px]"
-            initial={reduce ? { opacity: 1 } : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease, delay: 0.4 }}
+            {...fadeUp(0.24)}
+            className="mx-auto w-full max-w-[420px] lg:col-span-5 lg:ml-auto lg:mr-0 lg:max-w-[440px]"
           >
-            <div className="relative aspect-[4/5] w-full border border-[var(--line)] bg-[var(--bg-elevated)] overflow-hidden">
-              <div className="absolute inset-0 p-7 sm:p-9 flex flex-col justify-between">
-                <div className="flex items-start justify-between gap-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--fg-subtle)]">
-                    Portfolio / 2026
-                  </p>
-                  <div className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
-                    <span className="text-[11px] font-medium tracking-[0.02em] text-[var(--fg-subtle)]">Open to opportunities</span>
-                  </div>
-                </div>
+            <div className="relative flex aspect-[4/5] flex-col justify-between border border-line-strong bg-bg-elevated p-6 sm:p-8">
+              {/* Top row */}
+              <div className="flex items-center justify-between gap-3">
+                <span className="micro-label text-fg-muted">{SITE_META.portfolioTag}</span>
+                <span className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-fg-muted">
+                  <span
+                    className="h-1.5 w-1.5 rounded-full bg-status-ok"
+                    aria-hidden="true"
+                  />
+                  {PROFILE.shortAvailability}
+                </span>
+              </div>
 
-                <div className="py-8">
-                  <p className="font-display text-[clamp(4.5rem,9vw,7.5rem)] font-extrabold leading-[0.9] tracking-[-0.05em] text-[var(--fg)]">
-                    {profile.firstName.charAt(0)}
-                    <span className="text-[var(--accent)]">{profile.lastName.charAt(0)}</span>
-                  </p>
-                  <div className="mt-8 h-px w-full bg-[var(--line)]" />
-                  <div className="mt-6 flex items-end justify-between gap-6">
+              {/* Center monogram */}
+              <div className="flex flex-1 items-center justify-center py-6">
+                <span
+                  aria-hidden="true"
+                  className="select-none font-display text-[clamp(6.5rem,18vw,10.5rem)] font-extrabold leading-none tracking-[-0.06em] text-fg"
+                >
+                  {PROFILE.initials[0]}
+                  <span className="text-accent">{PROFILE.initials[1]}</span>
+                </span>
+              </div>
+
+              {/* Metadata footer inside panel */}
+              <div>
+                <div className="hairline-t pt-5">
+                  <div className="flex items-end justify-between gap-4">
                     <div>
-                      <p className="text-[13px] font-semibold text-[var(--fg)]">{profile.name}</p>
-                      <p className="mt-1 text-[12px] text-[var(--fg-muted)]">AI &amp; Machine Learning Student</p>
+                      <p className="font-display text-base font-bold tracking-tight text-fg">
+                        {PROFILE.fullName}
+                      </p>
+                      <p className="mt-0.5 text-xs text-fg-muted">{PROFILE.role}</p>
                     </div>
-                    <p className="text-[11px] font-medium tracking-[0.04em] text-[var(--fg-subtle)]">CSMSS Polytechnic</p>
+                    <p className="text-right text-[10px] uppercase tracking-[0.16em] text-accent">
+                      {PROFILE.institutionShort}
+                    </p>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-4 border-t border-[var(--line)] pt-5">
-                  <span className="text-[11px] font-medium tracking-[0.04em] text-[var(--fg-subtle)]">Chhatrapati Sambhajinagar, IN</span>
-                  <span className="text-[11px] font-medium tracking-[0.04em] text-[var(--fg-subtle)]">AIML Diploma</span>
+                <div className="hairline-t mt-4 flex items-center justify-between gap-4 pt-3.5 text-[10px] uppercase tracking-[0.16em] text-fg-subtle">
+                  <span>{PROFILE.shortLocation}</span>
+                  <span>{PROFILE.credentialShort}</span>
                 </div>
               </div>
             </div>
           </motion.div>
         </div>
+      </div>
 
-        {/* Bottom bar */}
-        <motion.div
-          className="mt-14 sm:mt-16 flex items-end justify-between gap-6 border-t border-[var(--line)] pt-6"
-          initial={reduce ? { opacity: 1 } : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.85 }}
-        >
-          <div className="flex items-center gap-6">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--fg-subtle)]">Scroll</span>
-            <motion.span
-              className="inline-flex h-10 w-px bg-[var(--accent)] origin-top"
-              animate={reduce ? {} : { scaleY: [0, 1, 0] }}
-              transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-            />
-          </div>
-          <p className="text-[11px] font-medium tracking-[0.12em] uppercase text-[var(--fg-subtle)] hidden sm:block">
-            Python / Data / Machine Learning
+      {/* Bottom editorial bar */}
+      <div className="hairline-t">
+        <div className="container-editorial flex flex-col items-start justify-between gap-4 py-5 sm:flex-row sm:items-center">
+          <a
+            href="#about"
+            className="inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-fg-subtle transition-colors hover:text-fg"
+          >
+            <span className="relative block h-8 w-px overflow-hidden bg-line-strong" aria-hidden="true">
+              {prefersReducedMotion ? (
+                <span className="absolute inset-x-0 top-0 h-3 bg-accent" />
+              ) : (
+                <motion.span
+                  className="absolute inset-x-0 top-0 h-3 bg-accent"
+                  animate={{ y: [-12, 32] }}
+                  transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+                />
+              )}
+            </span>
+            {HERO_CONTENT.scrollLabel}
+          </a>
+
+          <p className="text-[10px] uppercase tracking-[0.22em] text-fg-muted">
+            {SITE_META.stackLine}
           </p>
-          <p className="text-[11px] font-medium tracking-[0.12em] uppercase text-[var(--fg-subtle)]">
-            &copy; 2026
+
+          <p className="text-[10px] uppercase tracking-[0.22em] text-fg-subtle">
+            © {SITE_META.year}
           </p>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

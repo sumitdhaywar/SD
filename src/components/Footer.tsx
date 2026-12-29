@@ -1,99 +1,96 @@
 import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
-import { navLinks, profile } from '../data/content';
+import { NAV_ITEMS, PROFILE, SITE_META, SOCIAL_LINKS } from '../data/content';
+
+const socialIconMap = {
+  github: Github,
+  linkedin: Linkedin,
+  email: Mail,
+};
 
 export function Footer() {
-  const scrollTop = () => {
+  const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    history.pushState(null, '', '#');
-  };
-
-  const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    const id = href.replace('#', '');
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      history.pushState(null, '', href);
-    }
   };
 
   return (
-    <footer className="border-t border-[var(--line)] bg-[var(--bg)]">
-      <div className="section-wrap py-12 sm:py-16">
-        <div className="grid gap-10 lg:grid-cols-[1fr_auto_1fr] lg:items-start">
-          <div>
-            <p className="font-display text-[2rem] leading-none tracking-[-0.02em] text-[var(--fg)]">
-              {profile.initials}<span className="text-[var(--accent)]">.</span>
+    <footer className="hairline-t bg-bg">
+      <div className="container-editorial py-16 md:py-20">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end">
+          {/* Left monogram and identity */}
+          <div className="lg:col-span-5">
+            <a
+              href="#home"
+              className="inline-block font-display text-6xl font-extrabold leading-none tracking-[-0.05em] text-fg transition-opacity hover:opacity-85 sm:text-7xl"
+              aria-label="Back to home"
+            >
+              {PROFILE.initials}
+              <span className="text-accent">.</span>
+            </a>
+            <p className="mt-5 font-display text-lg font-semibold tracking-tight text-fg">
+              {PROFILE.fullName}
             </p>
-            <p className="mt-4 text-[14px] text-[var(--fg-muted)] max-w-[280px] leading-[1.8]">
-              {profile.name}
-              <br />
-              <span className="text-[var(--fg-subtle)]">{profile.title}</span>
-            </p>
+            <p className="mt-1 text-sm text-fg-muted">{PROFILE.role}</p>
           </div>
 
-          <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-3 lg:justify-center">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={(e) => handleNav(e, link.href)}
-                className="text-[13px] text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors duration-300"
-              >
-                {link.label}
-              </a>
-            ))}
+          {/* Center nav links */}
+          <nav aria-label="Footer navigation" className="lg:col-span-4">
+            <p className="micro-label mb-4">Navigation</p>
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5">
+              {NAV_ITEMS.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    className="text-xs uppercase tracking-[0.16em] text-fg-muted transition-colors hover:text-fg"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </nav>
 
-          <div className="flex items-center gap-3 lg:justify-end">
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-10 w-10 items-center justify-center border border-[var(--line)] text-[var(--fg-muted)] transition-all duration-300 hover:border-[var(--accent)] hover:text-[var(--accent)]"
-              aria-label="GitHub"
-              title="GitHub"
-            >
-              <Github size={17} />
-            </a>
-            {profile.linkedin && (
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-10 w-10 items-center justify-center border border-[var(--line)] text-[var(--fg-muted)] transition-all duration-300 hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                aria-label="LinkedIn"
-                title="LinkedIn"
+          {/* Right social buttons + back to top */}
+          <div className="flex flex-col items-start gap-5 lg:col-span-3 lg:items-end">
+            <div className="flex items-center gap-2.5">
+              {SOCIAL_LINKS.map((link) => {
+                const Icon = socialIconMap[link.id];
+                return (
+                  <a
+                    key={link.id}
+                    href={link.href}
+                    target={link.external ? '_blank' : undefined}
+                    rel={link.external ? 'noopener noreferrer' : undefined}
+                    aria-label={
+                      link.external
+                        ? `${link.label} (${link.handle}, opens in new tab)`
+                        : `Email ${PROFILE.email}`
+                    }
+                    className="icon-square"
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                );
+              })}
+
+              <button
+                type="button"
+                onClick={scrollToTop}
+                aria-label="Back to top"
+                title="Back to top"
+                className="icon-square ml-1 border-accent/60 text-accent hover:border-accent hover:text-fg"
               >
-                <Linkedin size={17} />
-              </a>
-            )}
-            <a
-              href={`mailto:${profile.email}`}
-              className="inline-flex h-10 w-10 items-center justify-center border border-[var(--line)] text-[var(--fg-muted)] transition-all duration-300 hover:border-[var(--accent)] hover:text-[var(--accent)]"
-              aria-label="Email"
-              title="Email"
-            >
-              <Mail size={17} />
-            </a>
-            <button
-              onClick={scrollTop}
-              className="inline-flex h-10 w-10 items-center justify-center border border-[var(--line)] text-[var(--fg-muted)] transition-all duration-300 hover:border-[var(--accent)] hover:text-[var(--accent)] hover:-translate-y-0.5 ml-2"
-              aria-label="Back to top"
-              title="Back to top"
-            >
-              <ArrowUp size={17} />
-            </button>
+                <ArrowUp className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+            <p className="micro-label">{PROFILE.shortLocation}</p>
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-[var(--line)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <p className="text-[12px] text-[var(--fg-subtle)]">
-            &copy; {new Date().getFullYear()} {profile.name}. All rights reserved.
+        <div className="hairline-t mt-14 flex flex-col items-start justify-between gap-3 pt-6 text-xs text-fg-subtle sm:flex-row sm:items-center">
+          <p>
+            © {SITE_META.year} {PROFILE.fullName}
           </p>
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--fg-subtle)]">
-            Designed &amp; built with care
-          </p>
+          <p className="uppercase tracking-[0.16em] text-[10px]">{SITE_META.copyrightNote}</p>
         </div>
       </div>
     </footer>

@@ -1,34 +1,38 @@
 import { Reveal } from './Reveal';
 
-type Props = {
+interface SectionHeadingProps {
   index: string;
   label: string;
-  title: string;
-  description?: string;
-  align?: 'left' | 'split';
-  dark?: boolean;
-};
+  heading: string;
+  description: string;
+  headingId: string;
+}
 
-export function SectionHeading({ index, label, title, description, align = 'split' }: Props) {
+export function SectionHeading({
+  index,
+  label,
+  heading,
+  description,
+  headingId,
+}: SectionHeadingProps) {
   return (
-    <div className={`mb-14 sm:mb-18 lg:mb-20 ${align === 'split' ? 'grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end' : ''}`}>
-      <div>
-        <Reveal>
-          <p className="eyebrow">
-            <span className="text-[var(--fg-subtle)] mr-1">{index}</span>
-            <span className="mx-1 text-[var(--fg-subtle)]">/</span>
-            {label}
-          </p>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <h2 className="heading-display mt-5">{title}</h2>
-        </Reveal>
+    <Reveal className="hairline-b pb-10 md:pb-14">
+      <div className="mb-5 flex items-center gap-3">
+        <span className="micro-label text-accent font-medium">{index}</span>
+        <span className="h-px w-8 bg-line-strong" aria-hidden="true" />
+        <span className="micro-label">{label}</span>
       </div>
-      {description && (
-        <Reveal delay={0.16} className={align === 'split' ? 'lg:justify-self-end lg:max-w-[480px]' : 'max-w-[560px] mt-4'}>
-          <p className="body-muted">{description}</p>
-        </Reveal>
-      )}
-    </div>
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <h2
+          id={headingId}
+          className="font-display text-4xl font-bold leading-[1.03] tracking-tightest text-fg sm:text-5xl lg:text-[3.75rem]"
+        >
+          {heading}
+        </h2>
+        <p className="max-w-md text-sm leading-relaxed text-fg-muted sm:text-base lg:text-right">
+          {description}
+        </p>
+      </div>
+    </Reveal>
   );
 }

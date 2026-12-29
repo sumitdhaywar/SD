@@ -1,77 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="ProjectSafetyHub project cover">
-  <defs>
-    <style>
-      .sans { font-family: Inter, Arial, sans-serif; }
-      .display { font-family: 'Manrope', Arial, sans-serif; font-weight: 700; }
-      .mono { font-family: Inter, Arial, sans-serif; font-weight: 600; letter-spacing: 2px; }
-    </style>
-    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#F1F1EF" stroke-opacity="0.06"/>
-    </pattern>
-  </defs>
-  <rect width="1200" height="750" fill="#131716"/>
-  <rect width="1200" height="750" fill="url(#grid)"/>
-  <circle cx="260" cy="560" r="260" fill="none" stroke="#9AA8A3" stroke-opacity="0.14"/>
-  <circle cx="260" cy="560" r="160" fill="none" stroke="#F1F1EF" stroke-opacity="0.05"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#171A1D"/>
+  <rect x="28" y="28" width="744" height="444" fill="none" stroke="#F1F1EF" stroke-opacity="0.1" stroke-width="1"/>
 
-  <!-- Main app window -->
-  <g transform="translate(150 110)">
-    <rect x="0" y="0" width="760" height="490" rx="2" fill="#1A1F1E" stroke="#F1F1EF" stroke-opacity="0.12"/>
-    <rect x="0" y="0" width="760" height="46" rx="2" fill="#1F2524" stroke="#F1F1EF" stroke-opacity="0.08"/>
-    <circle cx="24" cy="23" r="5" fill="#9AA8A3" fill-opacity="0.5"/>
-    <circle cx="42" cy="23" r="5" fill="#F1F1EF" fill-opacity="0.12"/>
-    <circle cx="60" cy="23" r="5" fill="#F1F1EF" fill-opacity="0.12"/>
-    <text x="380" y="28" text-anchor="middle" font-size="11" fill="#A7AAA8" class="mono">PROJECT SAFETY HUB</text>
+  <line x1="28" y1="74" x2="772" y2="74" stroke="#F1F1EF" stroke-opacity="0.1" stroke-width="1"/>
+  <text x="48" y="56" font-family="Inter, Arial, sans-serif" font-size="11" letter-spacing="2.4" fill="#A7AAA8">PRJ — 02 / FULL-STACK WEB</text>
+  <text x="752" y="56" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="11" letter-spacing="2.4" fill="#9AA8A3">NEXT.JS · MONGODB</text>
 
-    <!-- Top nav -->
-    <text x="36" y="90" font-size="20" fill="#F1F1EF" class="display">Safety Dashboard</text>
-    <text x="36" y="112" font-size="12" fill="#7F8482" class="sans">Student reporting &amp; complaint management</text>
-    <rect x="560" y="68" width="160" height="36" rx="2" fill="#9AA8A3" fill-opacity="0.12" stroke="#9AA8A3" stroke-opacity="0.35"/>
-    <text x="640" y="91" text-anchor="middle" font-size="11" fill="#D7DEDB" class="mono">NEW REPORT</text>
+  <!-- Main interface frame -->
+  <rect x="86" y="114" width="628" height="254" fill="#111315" stroke="#F1F1EF" stroke-opacity="0.16" stroke-width="1"/>
+  <line x1="86" y1="146" x2="714" y2="146" stroke="#F1F1EF" stroke-opacity="0.1" stroke-width="1"/>
+  <rect x="102" y="127" width="8" height="8" fill="#9AA8A3"/>
+  <text x="118" y="135" font-family="Inter, Arial, sans-serif" font-size="9.5" letter-spacing="2" fill="#A7AAA8">PROJECTSAFETYHUB / PORTAL</text>
+  <text x="698" y="135" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="9" letter-spacing="1.6" fill="#6FA789">AUTH VERIFIED</text>
 
-    <!-- Left: report list -->
-    <rect x="36" y="145" width="420" height="310" fill="#171C1B" stroke="#F1F1EF" stroke-opacity="0.07"/>
-    <text x="60" y="178" font-size="10" fill="#7F8482" class="mono">RECENT REPORTS</text>
-    <line x1="60" y1="192" x2="432" y2="192" stroke="#F1F1EF" stroke-opacity="0.08"/>
+  <!-- Left shield emblem block -->
+  <rect x="114" y="172" width="168" height="168" fill="#1C2023" stroke="#F1F1EF" stroke-opacity="0.1" stroke-width="1"/>
+  <path d="M198 198 L242 214 L242 256 C242 284 222 304 198 314 C174 304 154 284 154 256 L154 214 Z" fill="none" stroke="#9AA8A3" stroke-width="1.6"/>
+  <path d="M198 214 L228 225 L228 255 C228 275 214 290 198 298 C182 290 168 275 168 255 L168 225 Z" fill="#111315" stroke="#F1F1EF" stroke-opacity="0.14" stroke-width="1"/>
+  <polyline points="184,255 194,265 214,244" fill="none" stroke="#F1F1EF" stroke-width="2"/>
 
-    <g class="sans">
-      <rect x="60" y="210" width="8" height="8" fill="#9AA8A3"/>
-      <text x="80" y="218" font-size="13" fill="#D8DAD8">Campus lighting issue - Block B</text>
-      <text x="80" y="236" font-size="11" fill="#7F8482">Submitted 2 hrs ago · Under review</text>
-      <line x1="60" y1="252" x2="432" y2="252" stroke="#F1F1EF" stroke-opacity="0.05"/>
+  <!-- Right incident list rows -->
+  <rect x="308" y="172" width="378" height="44" fill="#1C2023" stroke="#F1F1EF" stroke-opacity="0.1" stroke-width="1"/>
+  <rect x="322" y="190" width="8" height="8" fill="#9AA8A3"/>
+  <line x1="342" y1="194" x2="540" y2="194" stroke="#F1F1EF" stroke-opacity="0.32" stroke-width="2"/>
+  <text x="670" y="198" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="9" letter-spacing="1.6" fill="#9AA8A3">TRIAGED</text>
 
-      <rect x="60" y="270" width="8" height="8" fill="#9AA8A3" fill-opacity="0.5"/>
-      <text x="80" y="278" font-size="13" fill="#D8DAD8">Harassment complaint #1042</text>
-      <text x="80" y="296" font-size="11" fill="#7F8482">Submitted yesterday · In progress</text>
-      <line x1="60" y1="312" x2="432" y2="312" stroke="#F1F1EF" stroke-opacity="0.05"/>
+  <rect x="308" y="234" width="378" height="44" fill="#1C2023" stroke="#F1F1EF" stroke-opacity="0.1" stroke-width="1"/>
+  <rect x="322" y="252" width="8" height="8" fill="#6FA789"/>
+  <line x1="342" y1="256" x2="496" y2="256" stroke="#F1F1EF" stroke-opacity="0.32" stroke-width="2"/>
+  <text x="670" y="260" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="9" letter-spacing="1.6" fill="#A7AAA8">RESOLVED</text>
 
-      <rect x="60" y="330" width="8" height="8" fill="#F1F1EF" fill-opacity="0.2"/>
-      <text x="80" y="338" font-size="13" fill="#D8DAD8">Lab safety equipment request</text>
-      <text x="80" y="356" font-size="11" fill="#7F8482">Submitted 3 days ago · Resolved</text>
-      <line x1="60" y1="372" x2="432" y2="372" stroke="#F1F1EF" stroke-opacity="0.05"/>
+  <rect x="308" y="296" width="378" height="44" fill="#1C2023" stroke="#F1F1EF" stroke-opacity="0.1" stroke-width="1"/>
+  <rect x="322" y="314" width="8" height="8" fill="#7F8482"/>
+  <line x1="342" y1="318" x2="574" y2="318" stroke="#F1F1EF" stroke-opacity="0.24" stroke-width="2"/>
+  <text x="670" y="322" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="9" letter-spacing="1.6" fill="#7F8482">LOGGED</text>
 
-      <rect x="60" y="390" width="8" height="8" fill="#9AA8A3"/>
-      <text x="80" y="398" font-size="13" fill="#D8DAD8">Anonymous feedback submission</text>
-      <text x="80" y="416" font-size="11" fill="#7F8482">Submitted today · New</text>
-    </g>
-
-    <!-- Right: summary -->
-    <rect x="480" y="145" width="244" height="145" fill="#171C1B" stroke="#F1F1EF" stroke-opacity="0.07"/>
-    <text x="504" y="178" font-size="10" fill="#7F8482" class="mono">OVERVIEW</text>
-    <text x="504" y="225" font-size="34" fill="#F1F1EF" class="display">24</text>
-    <text x="504" y="246" font-size="12" fill="#A7AAA8" class="sans">Total reports</text>
-    <text x="620" y="225" font-size="34" fill="#9AA8A3" class="display">18</text>
-    <text x="620" y="246" font-size="12" fill="#A7AAA8" class="sans">Resolved</text>
-
-    <rect x="480" y="310" width="244" height="145" fill="#171C1B" stroke="#9AA8A3" stroke-opacity="0.18"/>
-    <text x="504" y="343" font-size="10" fill="#9AA8A3" class="mono">SECURE ACCESS</text>
-    <path d="M540 392 L540 378 C540 362 556 350 572 350 C588 350 604 362 604 378 L604 392" fill="none" stroke="#9AA8A3" stroke-width="2"/>
-    <rect x="528" y="392" width="88" height="44" rx="2" fill="#1F2524" stroke="#9AA8A3" stroke-opacity="0.4"/>
-    <circle cx="572" cy="414" r="4" fill="#9AA8A3"/>
-    <text x="632" y="418" font-size="12" fill="#A7AAA8" class="sans">Auth enabled</text>
-  </g>
-
-  <text x="970" y="640" font-size="120" fill="#F1F1EF" fill-opacity="0.03" class="display">02</text>
-  <text x="960" y="170" font-size="11" fill="#7F8482" class="mono">NEXT.JS</text>
-  <text x="960" y="198" font-size="11" fill="#7F8482" class="mono">MONGODB</text>
+  <line x1="28" y1="406" x2="772" y2="406" stroke="#F1F1EF" stroke-opacity="0.1" stroke-width="1"/>
+  <text x="48" y="444" font-family="Manrope, Inter, Arial, sans-serif" font-weight="600" font-size="18" letter-spacing="-0.4" fill="#F1F1EF">ProjectSafetyHub</text>
+  <text x="752" y="443" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="10.5" letter-spacing="2" fill="#7F8482">COMPLETED</text>
 </svg>

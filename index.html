@@ -1,31 +1,63 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sumit Sunil Dhaywar â€” AI & Machine Learning Student</title>
-    <meta name="description" content="Portfolio of Sumit Sunil Dhaywar, an AI & Machine Learning diploma student at CSMSS College of Polytechnic, Chhatrapati Sambhajinagar. Exploring Python, data analysis, SQL, and intelligent systems." />
+    <title>Sumit Sunil Dhaywar — AI &amp; Machine Learning Student</title>
+    <meta
+      name="description"
+      content="Personal portfolio of Sumit Sunil Dhaywar, an AI &amp; Machine Learning diploma student building Python, Pandas, NumPy, SQL, and data analysis projects."
+    />
     <meta name="author" content="Sumit Sunil Dhaywar" />
-    <meta name="theme-color" content="#111315" />
     <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#111315" />
     <link rel="canonical" href="https://sumitdhaywar.github.io/SD/" />
 
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Sumit Sunil Dhaywar â€” AI & Machine Learning Student" />
-    <meta property="og:description" content="Portfolio of Sumit Sunil Dhaywar â€” AIML diploma student building with Python, data analysis, and machine learning." />
-    <meta property="og:url" content="https://sumitdhaywar.github.io/SD/" />
-    <meta property="og:image" content="https://sumitdhaywar.github.io/SD/og-image.svg" />
     <meta property="og:site_name" content="Sumit Sunil Dhaywar" />
+    <meta property="og:title" content="Sumit Sunil Dhaywar — AI &amp; Machine Learning Student" />
+    <meta
+      property="og:description"
+      content="AI &amp; Machine Learning diploma student at CSMSS College of Polytechnic, building foundations in Python, data analysis, SQL, and DATAMIND AI."
+    />
+    <meta property="og:url" content="https://sumitdhaywar.github.io/SD/" />
+    <meta property="og:image" content="%BASE_URL%og-image.svg" />
 
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Sumit Sunil Dhaywar â€” Portfolio" />
-    <meta name="twitter:description" content="AI & Machine Learning student building with Python, data analysis, and SQL." />
-    <meta name="twitter:image" content="https://sumitdhaywar.github.io/SD/og-image.svg" />
+    <meta name="twitter:title" content="Sumit Sunil Dhaywar — AI &amp; Machine Learning Student" />
+    <meta
+      name="twitter:description"
+      content="AI &amp; Machine Learning diploma student building foundations in Python, Pandas, NumPy, SQL, and data analysis."
+    />
+    <meta name="twitter:image" content="%BASE_URL%og-image.svg" />
 
+    <!-- Icons -->
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+
+    <!-- Google Fonts: Inter (body) & Manrope (display) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash before React mounts -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var isLight = stored === 'light';
+          var root = document.documentElement;
+          root.classList.toggle('dark', !isLight);
+          root.style.colorScheme = isLight ? 'light' : 'dark';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', isLight ? '#F6F6F4' : '#111315');
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

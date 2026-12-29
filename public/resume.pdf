@@ -1,64 +1,60 @@
 %PDF-1.4
+%‚„œ”
 1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
 2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
-3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >> endobj
-4 0 obj << /Length 700 >> stream
-BT
-/F2 24 Tf
-72 720 Td
-(Sumit Sunil Dhaywar) Tj
-0 -30 Td
-/F1 11 Tf
-(AI & Machine Learning Student) Tj
-0 -18 Td
-(Chhatrapati Sambhajinagar, Maharashtra, India) Tj
-0 -18 Td
-(Email: sumeetdhaywar@gmail.com  |  GitHub: github.com/sumitdhaywar) Tj
-0 -30 Td
-/F2 13 Tf
-(EDUCATION) Tj
-0 -16 Td
-/F1 10 Tf
-(Diploma in AI & Machine Learning - CSMSS College of Polytechnic \(Pursuing\)) Tj
-0 -28 Td
-/F2 13 Tf
-(SKILLS) Tj
-0 -16 Td
-/F1 10 Tf
-(Python, SQL, Data Cleaning, Data Analysis, Pandas, NumPy, MySQL, Git) Tj
-0 -28 Td
-/F2 13 Tf
-(PROJECTS) Tj
-0 -16 Td
-/F1 10 Tf
-(Networked Student Management System - Python, MySQL) Tj
-0 -14 Td
-(ProjectSafetyHub - Next.js, React, MongoDB) Tj
-0 -14 Td
-(Video Authenticity Detector - Python, AI) Tj
-0 -14 Td
-(DATAMIND AI \(In Progress\) - Pandas, NumPy) Tj
-0 -28 Td
-/F2 13 Tf
-(NOTE) Tj
-0 -16 Td
-/F1 10 Tf
-(Placeholder resume. Replace public/resume.pdf with your full resume.) Tj
-ET
-endstream
-endobj
-5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
-6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+6 0 obj << /Length 3122 >> stream
+0.08 0.09 0.10 RG
+0.6 w
+48 716 m 547 716 l S
+48 688 m 547 688 l S
+48 610 m 547 610 l S
+48 546 m 547 546 l S
+48 454 m 547 454 l S
+48 254 m 547 254 l S
+BT /F2 22 Tf 1 0 0 1 48 760 Tm (Sumit Sunil Dhaywar) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 742 Tm (AI & Machine Learning Student | Chhatrapati Sambhajinagar, Maharashtra, India) Tj ET
+BT /F1 9 Tf 1 0 0 1 48 728 Tm (sumeetdhaywar@gmail.com  |  github.com/sumitdhaywar  |  linkedin.com/in/sumit-dhaywar) Tj ET
+BT /F2 11 Tf 1 0 0 1 48 694 Tm (PROFILE) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 48 676 Tm (Second-year Diploma student in AI & Machine Learning building strong foundations in Python, Pandas,) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 48 662 Tm (NumPy, SQL/MySQL, and structured data analysis. Currently developing DATAMIND AI and open to) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 48 648 Tm (internships, collaborative projects, and hands-on learning opportunities.) Tj ET
+BT /F2 11 Tf 1 0 0 1 48 616 Tm (EDUCATION) Tj ET
+BT /F2 10 Tf 1 0 0 1 48 598 Tm (Diploma in AI & Machine Learning  \(2024 - Present, 2nd Year\)) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 48 584 Tm (CSMSS College of Polytechnic, Chhatrapati Sambhajinagar, Maharashtra, India) Tj ET
+BT /F2 11 Tf 1 0 0 1 48 552 Tm (TECHNICAL SKILLS) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 48 534 Tm (Programming: Python, SQL) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 48 520 Tm (Data & Analysis: Data Cleaning, Data Analysis, Pandas, NumPy) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 48 506 Tm (Databases & Backend: MySQL) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 48 492 Tm (Tools & Workflow: Git & GitHub, VS Code, Jupyter Notebook, Pytest) Tj ET
+BT /F2 11 Tf 1 0 0 1 48 460 Tm (SELECTED PROJECTS) Tj ET
+BT /F2 10 Tf 1 0 0 1 48 442 Tm (DATAMIND AI  \(In Progress\)) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 48 428 Tm (Business-data analysis platform supporting CSV, Excel, and JSON ingestion, automated profiling,) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 48 414 Tm (missing-value inspection, and Pytest verification. Stack: Python, Pandas, NumPy, Pytest.) Tj ET
+BT /F2 10 Tf 1 0 0 1 48 392 Tm (Networked Student Management System  \(Completed\)) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 48 378 Tm (Python and MySQL client-server application for managing student records, marks, and results.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 48 364 Tm (Source: github.com/sumitdhaywar/Networked-Student-Management-System) Tj ET
+BT /F2 10 Tf 1 0 0 1 48 342 Tm (Video Authenticity Detector  \(Completed\)) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 48 328 Tm (Python video manipulation analysis workflow built with Jupyter Notebooks. Stack: Python, AI, Jupyter.) Tj ET
+BT /F2 10 Tf 1 0 0 1 48 306 Tm (ProjectSafetyHub  \(Completed\)) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 48 292 Tm (Full-stack safety and complaint reporting app with authentication. Stack: Next.js, React, Tailwind, MongoDB.) Tj ET
+BT /F2 11 Tf 1 0 0 1 48 260 Tm (EXPERIENCE & PRACTICE) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 48 242 Tm (2024 - Present  |  Diploma in AI & ML coursework and applied lab work) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 48 228 Tm (Ongoing         |  Data Science & ML practice \(60-study-day structured program\)) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 48 214 Tm (Ongoing         |  Building real-world Python, SQL, and data analysis projects) Tj ET
+endstream endobj
 xref
 0 7
 0000000000 65535 f 
-0000000010 00000 n 
-0000000062 00000 n 
-0000000119 00000 n 
-0000000246 00000 n 
-0000000998 00000 n 
-0000001063 00000 n 
-trailer << /Root 1 0 R /Size 7 >>
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000327 00000 n 
+0000000402 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
 startxref
-1133
+3576
 %%EOF

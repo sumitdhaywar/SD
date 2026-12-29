@@ -1,206 +1,418 @@
-// Assets in public/ must be prefixed with BASE_URL ('./' here) so they
-// resolve under the GitHub Pages subpath (/SD/) instead of the domain root.
-const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+const baseUrl = import.meta.env.BASE_URL;
 
-export const profile = {
-  name: 'Sumit Sunil Dhaywar',
+export interface NavItem {
+  id: string;
+  label: string;
+}
+
+export interface SocialLink {
+  id: 'github' | 'linkedin' | 'email';
+  label: string;
+  handle: string;
+  href: string;
+  external: boolean;
+}
+
+export interface HighlightItem {
+  label: string;
+  value: string;
+}
+
+export interface SkillGroup {
+  index: string;
+  title: string;
+  description: string;
+  skills: string[];
+}
+
+export interface ProjectItem {
+  id: string;
+  index: string;
+  title: string;
+  category: string;
+  status: 'Completed' | 'In progress';
+  year: string;
+  description: string;
+  highlights: string[];
+  tags: string[];
+  cover: string;
+  coverAlt: string;
+  sourceUrl: string;
+  sourceLabel: string;
+}
+
+export interface EducationItem {
+  degree: string;
+  institution: string;
+  location: string;
+  period: string;
+  yearLabel: string;
+  status: string;
+  summary: string;
+  coursework: string[];
+}
+
+export interface TimelineItem {
+  id: string;
+  period: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  tag: string;
+}
+
+export interface StatItem {
+  value: number;
+  suffix: string;
+  label: string;
+  detail: string;
+}
+
+export const SITE_META = {
+  year: '2026',
+  title: 'Sumit Sunil Dhaywar — AI & Machine Learning Student',
+  portfolioTag: 'Portfolio / 2026',
+  loaderLabel: 'Portfolio',
+  copyrightNote: 'Designed & built with care',
+  stackLine: 'Python / Data / Machine Learning',
+  themeStorageKey: 'theme',
+  themeColors: {
+    dark: '#111315',
+    light: '#F6F6F4',
+  },
+} as const;
+
+export const PROFILE = {
+  fullName: 'Sumit Sunil Dhaywar',
   firstName: 'Sumit',
   lastName: 'Dhaywar',
   initials: 'SD',
-  title: 'AI & Machine Learning Student',
-  tagline: 'Turning data into meaningful insight.',
+  monogram: 'SD.',
+  role: 'AI & Machine Learning Student',
   location: 'Chhatrapati Sambhajinagar, Maharashtra, India',
+  shortLocation: 'Chhatrapati Sambhajinagar, IN',
   email: 'sumeetdhaywar@gmail.com',
-  github: 'https://github.com/sumitdhaywar',
-  linkedin: 'https://www.linkedin.com/in/sumit-dhaywar/',
-  socials: [
-    { label: 'GitHub', href: 'https://github.com/sumitdhaywar', key: 'github' as const },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sumit-dhaywar/', key: 'linkedin' as const },
-  ],
-  resumeUrl: asset('resume.pdf'),
-  resumeFileName: 'Sumit_Dhaywar_Resume.pdf',
+  githubUrl: 'https://github.com/sumitdhaywar',
+  githubHandle: '@sumitdhaywar',
+  linkedinUrl: 'https://www.linkedin.com/in/sumit-dhaywar/',
+  linkedinHandle: '@sumit-dhaywar',
   availability: 'Open to internships & learning opportunities',
-};
+  shortAvailability: 'Open to opportunities',
+  institutionShort: 'CSMSS Polytechnic',
+  credentialShort: 'AIML Diploma',
+  resumeUrl: `${baseUrl}resume.pdf`,
+  resumeFilename: 'Sumit_Dhaywar_Resume.pdf',
+} as const;
 
-export const about = {
+export const NAV_ITEMS: NavItem[] = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'education', label: 'Education' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'contact', label: 'Contact' },
+];
+
+export const SOCIAL_LINKS: SocialLink[] = [
+  {
+    id: 'github',
+    label: 'GitHub',
+    handle: PROFILE.githubHandle,
+    href: PROFILE.githubUrl,
+    external: true,
+  },
+  {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    handle: PROFILE.linkedinHandle,
+    href: PROFILE.linkedinUrl,
+    external: true,
+  },
+  {
+    id: 'email',
+    label: 'Email',
+    handle: PROFILE.email,
+    href: `mailto:${PROFILE.email}`,
+    external: false,
+  },
+];
+
+export const HERO_CONTENT = {
+  eyebrowPrefix: 'Based in',
+  greeting: "Hello, I'm",
   intro:
-    "I'm Sumit Sunil Dhaywar, a second-year diploma student in Artificial Intelligence & Machine Learning at CSMSS College of Polytechnic, Chhatrapati Sambhajinagar.",
+    'Second-year Diploma student in AI & Machine Learning at CSMSS College of Polytechnic. Building dependable foundations in Python, Pandas, NumPy, and SQL while engineering practical data tools like DATAMIND AI.',
+  primaryCta: 'View my work',
+  secondaryCta: 'Get in touch',
+  findMeLabel: 'Find me',
+  scrollLabel: 'Scroll',
+} as const;
+
+export const ABOUT_CONTENT = {
+  index: '01',
+  label: 'About',
+  heading: 'Foundations first. Built in the open.',
+  description:
+    'A disciplined approach to learning computer science, relational data systems, and applied machine learning through working projects.',
   paragraphs: [
-    "I'm building my foundation in Python, data analysis, and database management while exploring how intelligent systems can solve real problems. My focus is on writing clear, practical code and understanding the fundamentals behind data-driven applications.",
-    "Right now I'm working with tools like Pandas, NumPy, and SQL to clean, analyse, and make sense of data. I'm also developing DATAMIND AI, an in-progress business data analysis platform, as a way to apply what I learn to something useful.",
-    "I believe good work comes from curiosity and consistency. Every project I take on is a chance to learn something new, sharpen my thinking, and grow into a capable AI/ML and data professional.",
+    'I am a second-year Diploma student in Artificial Intelligence & Machine Learning at CSMSS College of Polytechnic in Chhatrapati Sambhajinagar. My daily focus is mastering the fundamentals that hold up in real engineering work: clean Python, structured data analysis with Pandas and NumPy, and reliable SQL/MySQL database design.',
+    'Rather than stopping at classroom theory, I turn what I learn into small, testable systems. I am currently developing DATAMIND AI — an automated business-data analysis platform designed to ingest CSV, Excel, and JSON datasets, profile columns, surface missing values, and validate behavior with Pytest.',
+    'Every repository and study session is part of a longer plan to build calm, useful software grounded in clear data thinking and careful execution.',
   ],
   highlights: [
-    { label: 'Based in', value: 'Chhatrapati Sambhajinagar, IN' },
+    { label: 'Based in', value: 'Chhatrapati Sambhajinagar, India' },
     { label: 'Studying', value: 'Diploma in AI & ML' },
     { label: 'College', value: 'CSMSS College of Polytechnic' },
     { label: 'Focus', value: 'Python, Data & ML' },
-  ],
-};
+  ] as HighlightItem[],
+  ctaLabel: 'See my GitHub',
+} as const;
 
-export type SkillGroup = {
-  category: string;
-  note?: string;
-  items: { name: string; icon: string }[];
-};
+export const SKILLS_CONTENT = {
+  index: '02',
+  label: 'Skills',
+  heading: 'Tools & technical discipline.',
+  description:
+    'Core languages, analysis libraries, relational storage, and engineering workflow tools I use every week.',
+  groups: [
+    {
+      index: '01',
+      title: 'Programming',
+      description: 'Writing readable, modular scripts and structured queries.',
+      skills: ['Python', 'SQL'],
+    },
+    {
+      index: '02',
+      title: 'Data & Analysis',
+      description: 'Turning raw tabular files into clean, interpretable insight.',
+      skills: ['Data Cleaning', 'Data Analysis', 'Pandas', 'NumPy'],
+    },
+    {
+      index: '03',
+      title: 'Databases & Backend',
+      description: 'Designing relational schemas and client-server persistence.',
+      skills: ['MySQL'],
+    },
+    {
+      index: '04',
+      title: 'Tools & Workflow',
+      description: 'Version control, iterative notebooks, and disciplined debugging.',
+      skills: ['Git & GitHub', 'VS Code', 'Jupyter Notebook'],
+    },
+  ] as SkillGroup[],
+} as const;
 
-export const skillGroups: SkillGroup[] = [
-  {
-    category: 'Programming',
-    note: 'Core languages',
-    items: [
-      { name: 'Python', icon: 'python' },
-      { name: 'SQL', icon: 'sql' },
-    ],
-  },
-  {
-    category: 'Data & Analysis',
-    note: 'Working with data',
-    items: [
-      { name: 'Data Cleaning', icon: 'data' },
-      { name: 'Data Analysis', icon: 'analysis' },
-      { name: 'Pandas', icon: 'pandas' },
-      { name: 'NumPy', icon: 'numpy' },
-    ],
-  },
-  {
-    category: 'Databases & Backend',
-    note: 'Storing & managing data',
-    items: [
-      { name: 'MySQL', icon: 'mysql' },
-    ],
-  },
-  {
-    category: 'Tools & Workflow',
-    note: 'Daily toolkit',
-    items: [
-      { name: 'Git & GitHub', icon: 'git' },
-      { name: 'VS Code', icon: 'vscode' },
-      { name: 'Jupyter Notebook', icon: 'jupyter' },
-    ],
-  },
-];
+export const PROJECTS_CONTENT = {
+  index: '03',
+  label: 'Projects',
+  heading: 'Selected engineering work.',
+  description:
+    'Academic systems, full-stack builds, and active Python data platforms documented with clear scope and code.',
+  items: [
+    {
+      id: 'networked-student-management-system',
+      index: '01',
+      title: 'Networked Student Management System',
+      category: 'Client-Server Application',
+      status: 'Completed',
+      year: '2025',
+      description:
+        'A Python and MySQL client-server application engineered to manage student records, subject marks, and academic result reporting across connected terminals.',
+      highlights: [
+        'Structured client-server communication between operator terminals and a central database.',
+        'Normalized MySQL tables supporting reliable CRUD workflows for records and marks.',
+        'Automated result generation designed to reduce manual grading errors.',
+      ],
+      tags: ['Python', 'MySQL', 'Client-Server'],
+      cover: `${baseUrl}projects/student-management.svg`,
+      coverAlt: 'Architectural schematic of the Networked Student Management System showing clients, TCP server, and MySQL tables.',
+      sourceUrl: 'https://github.com/sumitdhaywar/Networked-Student-Management-System',
+      sourceLabel: 'View source',
+    },
+    {
+      id: 'project-safety-hub',
+      index: '02',
+      title: 'ProjectSafetyHub',
+      category: 'Full-Stack Web Platform',
+      status: 'Completed',
+      year: '2025',
+      description:
+        'A full-stack safety and complaint reporting web application featuring user authentication, structured submission workflows, and MongoDB persistence.',
+      highlights: [
+        'Authenticated reporting interface built with Next.js, React, and Tailwind CSS.',
+        'Centralized complaint tracking backed by MongoDB document storage.',
+        'Clear status progression so submitted incidents can be reviewed systematically.',
+      ],
+      tags: ['Next.js', 'React', 'Tailwind', 'MongoDB'],
+      cover: `${baseUrl}projects/safety-hub.svg`,
+      coverAlt: 'Editorial interface diagram for ProjectSafetyHub highlighting verified authentication and triaged safety reports.',
+      sourceUrl: PROFILE.githubUrl,
+      sourceLabel: 'Explore on GitHub',
+    },
+    {
+      id: 'video-authenticity-detector',
+      index: '03',
+      title: 'Video Authenticity Detector',
+      category: 'AI & Media Forensics',
+      status: 'Completed',
+      year: '2025',
+      description:
+        'A Python-based analysis workflow exploring video manipulation indicators through frame-by-frame inspection and reproducible Jupyter experiments.',
+      highlights: [
+        'Frame sequence inspection pipeline built in Python and Jupyter Notebook.',
+        'Explores consistency anomalies across adjacent frames to flag suspect clips.',
+        'Documented methodology keeping preprocessing and evaluation steps transparent.',
+      ],
+      tags: ['Python', 'AI', 'Video Analysis', 'Jupyter'],
+      cover: `${baseUrl}projects/video-authenticity.svg`,
+      coverAlt: 'Frame sequence and anomaly signal plot illustrating the Video Authenticity Detector workflow.',
+      sourceUrl: PROFILE.githubUrl,
+      sourceLabel: 'Explore on GitHub',
+    },
+    {
+      id: 'datamind-ai',
+      index: '04',
+      title: 'DATAMIND AI',
+      category: 'Data Analysis Platform',
+      status: 'In progress',
+      year: '2026',
+      description:
+        'An actively developed AI business-data analysis platform built to ingest CSV, Excel, and JSON files, profile dataset structure, detect missing values, and verify pipelines with Pytest.',
+      highlights: [
+        'Multi-format dataset ingestion supporting CSV, Excel, and JSON inputs.',
+        'Automated profiling summarizing schema types, distributions, and missing values.',
+        'Unit-tested data transformations using Pytest for predictable analysis outputs.',
+      ],
+      tags: ['Python', 'Pandas', 'NumPy', 'Pytest'],
+      cover: `${baseUrl}projects/datamind-ai.svg`,
+      coverAlt: 'Pipeline schematic for DATAMIND AI showing CSV, Excel, and JSON ingestion, profiling distributions, missing-value audit, and Pytest validation.',
+      sourceUrl: PROFILE.githubUrl,
+      sourceLabel: 'Follow on GitHub',
+    },
+  ] as ProjectItem[],
+} as const;
 
-export type Project = {
-  id: string;
-  name: string;
-  description: string;
-  longDescription?: string;
-  tags: string[];
-  category: string;
-  image: string;
-  liveUrl: string;
-  sourceUrl: string;
-  featured: boolean;
-  status?: string;
-};
+export const EDUCATION_CONTENT = {
+  index: 'EDU',
+  label: 'Education',
+  heading: 'Academic foundation.',
+  description:
+    'Formal diploma training in Artificial Intelligence & Machine Learning paired with continuous self-directed lab work.',
+  items: [
+    {
+      degree: 'Diploma in AI & Machine Learning',
+      institution: 'CSMSS College of Polytechnic',
+      location: 'Chhatrapati Sambhajinagar, Maharashtra, India',
+      period: '2024 — Present',
+      yearLabel: '2nd Year',
+      status: 'Currently enrolled',
+      summary:
+        'Building core engineering literacy across Python programming, relational databases, data preprocessing, statistical thinking, and foundational machine learning concepts.',
+      coursework: [
+        'Python Programming',
+        'Database Management (SQL / MySQL)',
+        'Data Analysis Foundations',
+        'Machine Learning Basics',
+        'Software Development Practices',
+      ],
+    },
+  ] as EducationItem[],
+} as const;
 
-export const projects: Project[] = [
-  {
-    id: 'student-management-system',
-    name: 'Networked Student Management System',
-    description:
-      'A Python and MySQL-based client-server application for managing student records, course allocation, marks, and academic result processing.',
-    tags: ['Python', 'MySQL', 'Client-Server', 'Database'],
-    category: 'Software / Python',
-    image: asset('projects/student-management.svg'),
-    liveUrl: '',
-    sourceUrl: 'https://github.com/sumitdhaywar/Networked-Student-Management-System',
-    featured: true,
-    status: 'Completed',
-  },
-  {
-    id: 'projectsafetyhub',
-    name: 'ProjectSafetyHub',
-    description:
-      'A full-stack student safety and complaint management application with authentication, built to handle real-world reporting workflows.',
-    tags: ['Next.js', 'React', 'Tailwind CSS', 'MongoDB'],
-    category: 'Full-Stack Web',
-    image: asset('projects/safety-hub.svg'),
-    liveUrl: '',
-    sourceUrl: 'https://github.com/sumitdhaywar/ProjectSafetyHub',
-    featured: true,
-    status: 'Completed',
-  },
-  {
-    id: 'video-authenticity-detector',
-    name: 'Video Authenticity Detector',
-    description:
-      'A Python-based system for analysing video authenticity using visual, temporal, metadata, and AI-assisted techniques to flag manipulated content.',
-    tags: ['Python', 'AI', 'Video Analysis', 'Jupyter'],
-    category: 'AI / Python',
-    image: asset('projects/video-authenticity.svg'),
-    liveUrl: '',
-    sourceUrl: 'https://github.com/sumitdhaywar/Video-Authenticity-Detector',
-    featured: false,
-    status: 'Completed',
-  },
-  {
-    id: 'datamind-ai',
-    name: 'DATAMIND AI',
-    description:
-      'An in-progress AI-powered business data analysis platform. Currently supports CSV/Excel/JSON loading, dataset profiling, missing-value analysis, and automated tests with Pytest.',
-    tags: ['Python', 'Pandas', 'NumPy', 'Pytest'],
-    category: 'Data Science / ML',
-    image: asset('projects/datamind-ai.svg'),
-    liveUrl: '',
-    sourceUrl: 'https://github.com/sumitdhaywar/Data-Science-Machine-Learning',
-    featured: false,
-    status: 'In progress',
-  },
-];
+export const EXPERIENCE_CONTENT = {
+  index: '04',
+  label: 'Experience',
+  heading: 'Consistent practice & momentum.',
+  description:
+    'Structured academic study, a dedicated 60-study-day data science roadmap, and steady hands-on project shipping.',
+  timeline: [
+    {
+      id: 'diploma-aiml',
+      period: '2024 — Present',
+      title: 'Diploma in AI & ML',
+      subtitle: 'CSMSS College of Polytechnic · 2nd Year',
+      description:
+        'Developing strong theoretical and lab foundations in Python, SQL/MySQL, computer fundamentals, and core artificial intelligence principles.',
+      tag: 'Academic',
+    },
+    {
+      id: 'data-science-practice',
+      period: 'Ongoing',
+      title: 'Data Science & ML Practice',
+      subtitle: '60-Study-Day Structured Program',
+      description:
+        'Working through daily exercises in data cleaning, Pandas DataFrames, NumPy numerical computing, exploratory data analysis, and problem-solving discipline.',
+      tag: 'Practice',
+    },
+    {
+      id: 'building-real-projects',
+      period: 'Ongoing',
+      title: 'Building Real Projects',
+      subtitle: 'Python · Databases · Full-Stack Experiments',
+      description:
+        'Shipping practical applications from client-server MySQL software to automated data profiling pipelines like DATAMIND AI, with public progress on GitHub.',
+      tag: 'Shipping',
+    },
+  ] as TimelineItem[],
+  stats: [
+    {
+      value: 4,
+      suffix: '+',
+      label: 'Public projects',
+      detail: 'Across Python, SQL, AI & web',
+    },
+    {
+      value: 5,
+      suffix: '+',
+      label: 'Technologies',
+      detail: 'Python, SQL, Pandas, NumPy, MySQL',
+    },
+    {
+      value: 60,
+      suffix: '',
+      label: 'Study days',
+      detail: 'Focused data science program',
+    },
+    {
+      value: 100,
+      suffix: '%',
+      label: 'Commitment',
+      detail: 'Learning every single week',
+    },
+  ] as StatItem[],
+} as const;
 
-export type TimelineItem = {
-  period: string;
-  title: string;
-  organisation: string;
-  location?: string;
-  description: string;
-  type: 'education' | 'experience' | 'milestone';
-};
-
-export const timeline: TimelineItem[] = [
-  {
-    period: '2024 Ã¢â‚¬â€ Present',
-    title: 'Diploma in Artificial Intelligence & Machine Learning',
-    organisation: 'CSMSS College of Polytechnic',
-    location: 'Chhatrapati Sambhajinagar, Maharashtra',
-    description:
-      'Pursuing a diploma focused on AI and ML fundamentals, building skills in Python, data analysis, databases, and the foundations of intelligent systems.',
-    type: 'education',
+export const CONTACT_CONTENT = {
+  index: '05',
+  label: 'Contact',
+  heading: "Let's connect.",
+  description:
+    'Reach out for internship roles, student collaborations, or conversations around Python and data engineering.',
+  leadLine: 'Open to internships, collaborations, and learning opportunities.',
+  formTitle: 'Send a direct message',
+  formSubtitle:
+    'This form validates your input and opens your default email client with a pre-filled message addressed to Sumit.',
+  labels: {
+    name: 'Name',
+    email: 'Email',
+    subject: 'Subject',
+    message: 'Message',
+    submit: 'Compose email',
+    copyEmail: 'Copy email address',
+    copiedEmail: 'Copied to clipboard',
   },
-  {
-    period: 'Ongoing',
-    title: 'Data Science & Machine Learning Practice',
-    organisation: 'Self-directed learning',
-    description:
-      'Following a structured 60-study-day program covering data science, statistics, machine learning concepts, and hands-on, industry-oriented exercises.',
-    type: 'milestone',
+  placeholders: {
+    name: 'Your full name',
+    email: 'you@example.com',
+    subject: 'Internship opportunity / Collaboration',
+    message: 'Share a brief note about the role, project, or question...',
   },
-  {
-    period: 'Ongoing',
-    title: 'Building Real Projects',
-    organisation: 'Personal & academic work',
-    description:
-      'Applying concepts through projects like a networked student management system, a data analysis platform, and a video authenticity detector - learning by building.',
-    type: 'milestone',
+  messages: {
+    success:
+      'Your email draft is ready and your mail client has been opened. If nothing launched, email sumeetdhaywar@gmail.com directly.',
+    errorSummary: 'Please fix the highlighted fields before continuing.',
+    copySuccess: 'Email address copied.',
+    copyError: 'Unable to copy automatically. Please copy sumeetdhaywar@gmail.com manually.',
   },
-];
-
-export const stats = [
-  { value: 4, suffix: '+', label: 'Public projects', note: 'on GitHub' },
-  { value: 5, suffix: '+', label: 'Technologies', note: 'in my toolkit' },
-  { value: 60, suffix: '', label: 'Study days', note: 'DS & ML program' },
-  { value: 100, suffix: '%', label: 'Commitment', note: 'to keep learning' },
-];
-
-export const navLinks = [
-  { label: 'Home', href: '#top' },
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Education', href: '#experience' },
-  { label: 'Experience', href: '#work' },
-  { label: 'Contact', href: '#contact' },
-];
-
+} as const;

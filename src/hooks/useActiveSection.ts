@@ -1,50 +1,65 @@
 import { useEffect, useState } from 'react';
 
-export function useActiveSection(sectionIds: string[]) {
-  const [active, setActive] = useState<string>('');
+export function useActiveSection(sectionIds: string[], defaultId = 'home') {
+  const [activeSection, setActiveSection] = useState<string>(defaultId);
 
   useEffect(() => {
-    const observers: IntersectionObserver[] = [];
-    const visible = new Map<string, number>();
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
 
-    const update = () => {
-      let bestId = '';
-      let bestRatio = 0;
-      visible.forEach((ratio, id) => {
-        if (ratio > bestRatio) {
-          bestRatio = ratio;
-          bestId = id;
+    if (elements.length === 0) return;
+
+    const visibilityMap = new Map<string, number>();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          visibilityMap.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+        });
+
+        let bestId: string | null = null;
+        let bestRatio = 0;
+
+        elements.forEach((el) => {
+          const ratio = visibilityMap.get(el.id) ?? 0;
+          if (ratio > bestRatio) {
+            bestRatio = ratio;
+            bestId = el.id;
+          }
+        });
+
+        if (bestId) {
+          setActiveSection(bestId);
         }
-      });
-      if (bestId) setActive(bestId);
+      },
+      {
+        rootMargin: '-28% 0px -52% 0px',
+        threshold: [0, 0.15, 0.35, 0.6, 0.85],
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+
+    // Also update cleanly when reaching the very top or bottom of the page.
+    const handleScrollEdge = () => {
+      if (window.scrollY < 80) {
+        setActiveSection(sectionIds[0] ?? defaultId);
+      } else if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 40
+      ) {
+        setActiveSection(sectionIds[sectionIds.length - 1] ?? defaultId);
+      }
     };
 
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            visible.set(id, entry.isIntersecting ? entry.intersectionRatio : 0);
-          });
-          update();
-        },
-        { rootMargin: '-20% 0px -55% 0px', threshold: [0, 0.25, 0.5] },
-      );
-      observer.observe(el);
-      observers.push(observer);
-    });
-
-    const onTop = () => {
-      if (window.scrollY < 120) setActive('');
-    };
-    window.addEventListener('scroll', onTop, { passive: true });
+    window.addEventListener('scroll', handleScrollEdge, { passive: true });
 
     return () => {
-      observers.forEach((o) => o.disconnect());
-      window.removeEventListener('scroll', onTop);
+      observer.disconnect();
+      window.removeEventListener('scroll', handleScrollEdge);
     };
-  }, [sectionIds]);
+  }, [sectionIds, defaultId]);
 
-  return active;
+  return activeSection;
 }

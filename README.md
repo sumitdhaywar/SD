@@ -1,149 +1,61 @@
-# Yuvraj Bhalchandra Tapre — Portfolio
+# Sumit Sunil Dhaywar — Personal Portfolio
 
-A premium, responsive personal portfolio website built with **React**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
-
-## Features
-
-- Editorial dark/light theme with a warm accent palette
-- Responsive layout (desktop, tablet, mobile)
-- Smooth scroll navigation with active section indicator
-- Scroll-triggered reveal animations (Framer Motion)
-- Accessible markup, keyboard navigation, and skip link
-- SEO meta tags + Open Graph / Twitter card metadata
-- Downloadable resume (`public/resume.pdf`)
-- Contact form with validation and honest backend setup state
-- Project cards ready for real content
-- 404 page, robots.txt, and sitemap
+Minimal, editorial personal portfolio for **Sumit Sunil Dhaywar**, AI & Machine Learning Diploma student at CSMSS College of Polytechnic, Chhatrapati Sambhajinagar.
 
 ## Tech Stack
 
-- React 18
-- TypeScript
-- Vite
-- Tailwind CSS
-- Framer Motion
-- Lucide Icons
+- **React 18.3** + **TypeScript 5.6** + **Vite 6**
+- **Tailwind CSS 3.4** (class-based dark mode with CSS custom properties)
+- **Framer Motion 11** (reduced-motion aware transitions & staggered reveals)
+- **Lucide React** icons
+- **Google Fonts**: Inter (body) & Manrope (display headings)
 
-## Getting Started
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) (v18+ recommended)
-- npm
-
-### Install & Run
+## Local Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-Then open the local URL shown in the terminal (usually `http://localhost:5173`).
-
-### Build for Production
+Build and preview the production bundle:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Personalization
+Run type-checking:
 
-Most personal content is centralized in:
-
-```
-src/data/content.ts
+```bash
+npm run typecheck
 ```
 
-Update this file to change:
+## Updating Content
 
-- Name, title, location, and bio
-- Social links (GitHub, LinkedIn, email)
-- Skills and categories
-- Projects (titles, descriptions, tags, live/source links)
-- Education / experience timeline
-- Stats
+All personal details, education, skills, projects, timeline entries, stats, and SEO/social metadata are centralized in [`src/data/content.ts`](src/data/content.ts). UI components read exclusively from this file.
 
-### Important placeholders to replace
+To replace the resume PDF, update `public/resume.pdf`. Project artwork lives in `public/projects/`.
 
-- `profile.email` — add your email address (also enables the contact form mailto fallback)
+## GitHub Pages Deployment
 
-- `projects` — replace `[PROJECT 1-4]` with real projects
-- `public/resume.pdf` — replace with your actual resume PDF
-- `index.html` canonical/OG URLs — update if you deploy to a different domain
+This project is configured to work on both root domains and project subpaths (such as `https://sumitdhaywar.github.io/SD/`):
 
-## Contact Form
+- `vite.config.ts` sets `base: './'` so built asset paths remain relative.
+- `public/.nojekyll` prevents Jekyll from processing static files.
+- All public assets in `index.html` use `%BASE_URL%` and TypeScript code uses `import.meta.env.BASE_URL`.
+- `.github/workflows/deploy.yml` builds and publishes `./dist` automatically on pushes to `main`.
 
-The contact form includes client-side validation and clear status messages.
+### One-time repository setup
 
-It is **not connected to a backend by default**. To receive messages, connect one of these:
+1. Push this repository to GitHub (default branch: `main`).
+2. Open **Settings → Pages** in your GitHub repository.
+3. Under **Build and deployment → Source**, select **GitHub Actions**.
+4. Push to `main` (or trigger **Deploy to GitHub Pages** manually from the **Actions** tab).
 
-- [Formspree](https://formspree.io/) — post the form to a Formspree endpoint
-- [EmailJS](https://www.emailjs.com/) — send from the client
-- Your own API endpoint
+## Accessibility & Performance
 
-If you add `profile.email` in `src/data/content.ts`, the form will fall back to opening the visitor's email client with a pre-filled message.
-
-## Project Notes
-
-GitHub profile used: https://github.com/yuvrajtapre06
-
-At the time of building this portfolio, the profile had no public repositories. The Projects section includes editable placeholder cards — replace them with your real work as you publish it.
-
-## Folder Structure
-
-```text
-public/
-  favicon.svg
-  og-image.svg
-  resume.pdf
-  robots.txt
-  sitemap.xml
-  404.html
-src/
-  components/
-    About.tsx
-    Contact.tsx
-    Experience.tsx
-    Footer.tsx
-    Hero.tsx
-    Loader.tsx
-    Navbar.tsx
-    Projects.tsx
-    Reveal.tsx
-    SectionHeading.tsx
-    Skills.tsx
-    Stats.tsx
-  data/
-    content.ts
-  hooks/
-    useActiveSection.ts
-    useTheme.ts
-  App.tsx
-  index.css
-  main.tsx
-```
-
-## Deployment
-
-This is a static Vite site and can be deployed to:
-
-- GitHub Pages
-- Vercel
-- Netlify
-
-### GitHub Pages (this repo)
-
-This repo (`sumitdhaywar/SD`) is published at **https://sumitdhaywar.github.io/SD/** (project site, not the root domain).
-
-Deployment is automated by `.github/workflows/deploy.yml` on every push to `main`. One-time setup:
-
-1. On github.com, open the repo → **Settings → Pages**.
-2. Under **Build and deployment → Source**, choose **GitHub Actions** (do not choose "Deploy from a branch" — that would serve the unbuilt source, whose `index.html` points at TypeScript files browsers cannot run).
-3. Push to `main` (or run the workflow manually from the **Actions** tab) and wait for the "Deploy static content to Pages" run to go green.
-
-`vite.config.ts` uses a relative `base: './'`, so the built assets resolve correctly under the `/SD/` subpath instead of 404ing at the domain root.
-
-## License
-
-Personal portfolio project. Content and branding belong to Yuvraj Bhalchandra Tapre.
+- Skip-to-content link, semantic landmarks, and `aria-labelledby` section wiring
+- Visible `:focus-visible` outlines using the accent token
+- Full `prefers-reduced-motion` support (skips intro loader and disables motion transforms)
+- Default dark mode (`#111315`) with persisted light mode toggle (`#F6F6F4`) and dynamic `meta[name="theme-color"]`
+- Custom dark-themed `public/404.html`, `public/robots.txt`, `public/sitemap.xml`, `public/favicon.svg`, and `public/og-image.svg`

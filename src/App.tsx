@@ -1,63 +1,56 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { useMemo } from 'react';
+import { MotionConfig } from 'framer-motion';
+import { NAV_ITEMS } from './data/content';
+import { useActiveSection } from './hooks/useActiveSection';
+import { useTheme } from './hooks/useTheme';
+import { Loader } from './components/Loader';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { Skills } from './components/Skills';
 import { Projects } from './components/Projects';
+import { Education } from './components/Education';
 import { Experience } from './components/Experience';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
-import { Loader } from './components/Loader';
-import { useTheme } from './hooks/useTheme';
 
-export default function App() {
-  const { theme, toggle } = useTheme();
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    // Lock scroll during loader
-    if (loading) document.body.style.overflow = 'hidden';
-    else document.body.style.overflow = '';
-    return () => { document.body.style.overflow = ''; };
-  }, [loading]);
-
-  useEffect(() => {
-    const t = window.setTimeout(() => setLoading(false), 1600);
-    return () => window.clearTimeout(t);
-  }, []);
-
-  // Respect reduced motion: skip long loader
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (mq.matches) setLoading(false);
-  }, []);
+export function App() {
+  const { theme, toggleTheme } = useTheme();
+  const sectionIds = useMemo(() => NAV_ITEMS.map((item) => item.id), []);
+  const activeSection = useActiveSection(sectionIds, 'home');
 
   return (
-    <>
-      <a
-        href="#about"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:bg-[var(--fg)] focus:text-[var(--bg)] focus:px-4 focus:py-2 focus:text-sm"
-      >
-        Skip to content
-      </a>
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-[100svh] bg-bg text-fg">
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
 
-      <AnimatePresence>{loading && <Loader />}</AnimatePresence>
+        {/* Fixed subtle film-grain overlay */}
+        <div className="film-grain" aria-hidden="true" />
 
-      <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
-        <Navbar theme={theme} onToggleTheme={toggle} />
-        <main id="main">
+        <Loader />
+
+        <Navbar
+          activeSection={activeSection}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+        />
+
+        <main id="main-content">
           <Hero />
           <About />
           <Skills />
           <Projects />
+          <Education />
           <Experience />
           <Contact />
         </main>
+
         <Footer />
       </div>
-    </>
+    </MotionConfig>
   );
 }
 
-
+export default App;

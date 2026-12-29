@@ -1,34 +1,38 @@
+import { ReactNode } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import type { ReactNode } from 'react';
 
-type Props = {
+export const EDITORIAL_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+interface RevealProps {
   children: ReactNode;
   className?: string;
   delay?: number;
   y?: number;
-  once?: boolean;
-  as?: 'div' | 'section' | 'li';
-};
+  amount?: 'some' | 'all' | number;
+}
 
 export function Reveal({
   children,
   className,
   delay = 0,
-  y = 28,
-  once = true,
-  as = 'div',
-}: Props) {
-  const reduce = useReducedMotion();
-  const Tag = motion[as];
+  y = 24,
+  amount = 0.16,
+}: RevealProps) {
+  const prefersReducedMotion = useReducedMotion();
+
+  if (prefersReducedMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
   return (
-    <Tag
+    <motion.div
       className={className}
-      initial={reduce ? { opacity: 1 } : { opacity: 0, y }}
+      initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once, margin: '-8% 0px -8% 0px' }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay }}
+      viewport={{ once: true, amount }}
+      transition={{ duration: 0.8, delay, ease: EDITORIAL_EASE }}
     >
       {children}
-    </Tag>
+    </motion.div>
   );
 }
