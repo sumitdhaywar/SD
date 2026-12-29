@@ -1,3 +1,7 @@
+// Assets in public/ must be prefixed with BASE_URL ('./' here) so they
+// resolve under the GitHub Pages subpath (/SD/) instead of the domain root.
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+
 export const profile = {
   name: 'Sumit Sunil Dhaywar',
   firstName: 'Sumit',
@@ -8,11 +12,12 @@ export const profile = {
   location: 'Chhatrapati Sambhajinagar, Maharashtra, India',
   email: 'sumeetdhaywar@gmail.com',
   github: 'https://github.com/sumitdhaywar',
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/sumit-dhaywar/',
   socials: [
     { label: 'GitHub', href: 'https://github.com/sumitdhaywar', key: 'github' as const },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sumit-dhaywar/', key: 'linkedin' as const },
   ],
-  resumeUrl: '/resume.pdf',
+  resumeUrl: asset('resume.pdf'),
   resumeFileName: 'Sumit_Dhaywar_Resume.pdf',
   availability: 'Open to internships & learning opportunities',
 };
@@ -98,7 +103,7 @@ export const projects: Project[] = [
       'A Python and MySQL-based client-server application for managing student records, course allocation, marks, and academic result processing.',
     tags: ['Python', 'MySQL', 'Client-Server', 'Database'],
     category: 'Software / Python',
-    image: '/projects/student-management.svg',
+    image: asset('projects/student-management.svg'),
     liveUrl: '',
     sourceUrl: 'https://github.com/sumitdhaywar/Networked-Student-Management-System',
     featured: true,
@@ -111,7 +116,7 @@ export const projects: Project[] = [
       'A full-stack student safety and complaint management application with authentication, built to handle real-world reporting workflows.',
     tags: ['Next.js', 'React', 'Tailwind CSS', 'MongoDB'],
     category: 'Full-Stack Web',
-    image: '/projects/safety-hub.svg',
+    image: asset('projects/safety-hub.svg'),
     liveUrl: '',
     sourceUrl: 'https://github.com/sumitdhaywar/ProjectSafetyHub',
     featured: true,
@@ -124,7 +129,7 @@ export const projects: Project[] = [
       'A Python-based system for analysing video authenticity using visual, temporal, metadata, and AI-assisted techniques to flag manipulated content.',
     tags: ['Python', 'AI', 'Video Analysis', 'Jupyter'],
     category: 'AI / Python',
-    image: '/projects/video-authenticity.svg',
+    image: asset('projects/video-authenticity.svg'),
     liveUrl: '',
     sourceUrl: 'https://github.com/sumitdhaywar/Video-Authenticity-Detector',
     featured: false,
@@ -137,7 +142,7 @@ export const projects: Project[] = [
       'An in-progress AI-powered business data analysis platform. Currently supports CSV/Excel/JSON loading, dataset profiling, missing-value analysis, and automated tests with Pytest.',
     tags: ['Python', 'Pandas', 'NumPy', 'Pytest'],
     category: 'Data Science / ML',
-    image: '/projects/datamind-ai.svg',
+    image: asset('projects/datamind-ai.svg'),
     liveUrl: '',
     sourceUrl: 'https://github.com/sumitdhaywar/Data-Science-Machine-Learning',
     featured: false,

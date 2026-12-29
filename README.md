@@ -67,7 +67,7 @@ Update this file to change:
 ### Important placeholders to replace
 
 - `profile.email` — add your email address (also enables the contact form mailto fallback)
-- `profile.linkedin` — add your LinkedIn URL
+
 - `projects` — replace `[PROJECT 1-4]` with real projects
 - `public/resume.pdf` — replace with your actual resume PDF
 - `index.html` canonical/OG URLs — update if you deploy to a different domain
@@ -132,7 +132,17 @@ This is a static Vite site and can be deployed to:
 - Vercel
 - Netlify
 
-For GitHub Pages with a custom base path, configure `base` in `vite.config.ts`.
+### GitHub Pages (this repo)
+
+This repo (`sumitdhaywar/SD`) is published at **https://sumitdhaywar.github.io/SD/** (project site, not the root domain).
+
+Deployment is automated by `.github/workflows/deploy.yml` on every push to `main`. One-time setup:
+
+1. On github.com, open the repo → **Settings → Pages**.
+2. Under **Build and deployment → Source**, choose **GitHub Actions** (do not choose "Deploy from a branch" — that would serve the unbuilt source, whose `index.html` points at TypeScript files browsers cannot run).
+3. Push to `main` (or run the workflow manually from the **Actions** tab) and wait for the "Deploy static content to Pages" run to go green.
+
+`vite.config.ts` uses a relative `base: './'`, so the built assets resolve correctly under the `/SD/` subpath instead of 404ing at the domain root.
 
 ## License
 

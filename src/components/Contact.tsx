@@ -1,5 +1,5 @@
 ﻿import { useState } from 'react';
-import { ArrowUpRight, Copy, Check, Github, Mail, MapPin, Send } from 'lucide-react';
+import { ArrowUpRight, Copy, Check, Github, Linkedin, Mail, MapPin, Send } from 'lucide-react';
 import { profile } from '../data/content';
 import { Reveal } from './Reveal';
 import { SectionHeading } from './SectionHeading';
@@ -139,6 +139,26 @@ export function Contact() {
                     </a>
                   </div>
                 </div>
+
+                {profile.linkedin && (
+                  <div className="flex items-start gap-4 border-b border-[var(--line)] py-5">
+                    <span className="mt-0.5 inline-flex h-10 w-10 items-center justify-center border border-[var(--line)] text-[var(--accent)] flex-shrink-0">
+                      <Linkedin size={17} />
+                    </span>
+                    <div>
+                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--fg-subtle)] mb-1">LinkedIn</p>
+                      <a
+                        href={profile.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex items-center gap-2 text-[15px] text-[var(--fg)] hover:text-[var(--accent)] transition-colors duration-300"
+                      >
+                        <span>@sumit-dhaywar</span>
+                        <ArrowUpRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </a>
+                    </div>
+                  </div>
+                )}
               </div>
 
               <p className="mt-8 text-[13px] leading-[1.8] text-[var(--fg-subtle)] max-w-[420px]">
