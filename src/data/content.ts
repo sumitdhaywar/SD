@@ -290,6 +290,27 @@ export const PROJECTS_CONTENT = {
       sourceUrl: PROFILE.githubUrl,
       sourceLabel: 'Follow on GitHub',
     },
+    {
+      id: 'business-sales-analytics',
+      index: '05',
+      title: 'Business Sales Analytics',
+      category: 'Business Intelligence',
+      status: 'Completed',
+      year: '2026',
+      description:
+        'A Python, Excel, and Power BI analysis of business sales data that cleans and validates transactions, calculates revenue metrics, and presents performance through interactive dashboards.',
+      highlights: [
+        'Validated CSV sales data in Pandas — missing-value audit, duplicate removal, numeric type conversion, and invalid-record checks.',
+        'Calculated total revenue, quantity sold, order count, and average order value by product, category, region, and salesperson.',
+        'Statistical analysis with mean, median, variance, correlation, and IQR outlier detection, reported in Excel and Power BI dashboards.',
+      ],
+      tags: ['Python', 'Pandas', 'Excel', 'Power BI'],
+      cover: `${baseUrl}projects/business-sales-analytics.svg`,
+      coverAlt:
+        'Dashboard schematic for Business Sales Analytics showing CSV ingestion, Pandas cleaning, revenue metrics, and Excel and Power BI reporting.',
+      sourceUrl: 'https://github.com/sumitdhaywar/Business-Sales-Analytics',
+      sourceLabel: 'View source',
+    },
   ] as ProjectItem[],
 } as const;
 
@@ -357,7 +378,7 @@ export const EXPERIENCE_CONTENT = {
   ] as TimelineItem[],
   stats: [
     {
-      value: 4,
+      value: 5,
       suffix: '+',
       label: 'Public projects',
       detail: 'Across Python, SQL, AI & web',
